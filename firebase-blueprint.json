@@ -1,0 +1,423 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator lookup document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "OPS_ADMIN"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer account profile and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["bn", "en"] },
+        "preferredLocation": { "type": "string" },
+        "loyaltyPoints": { "type": "integer" },
+        "referralCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "preferredLanguage", "preferredLocation", "loyaltyPoints", "referralCode", "createdAt", "updatedAt"]
+    },
+    "DeliveryAddress": {
+      "title": "DeliveryAddress",
+      "description": "Saved Bangladesh delivery address for a customer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "phone": { "type": "string" },
+        "district": { "type": "string" },
+        "area": { "type": "string" },
+        "streetAddress": { "type": "string" },
+        "defaultAddress": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "recipientName", "phone", "district", "area", "streetAddress", "defaultAddress", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping cart line item supporting multi-vendor checkout.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "productTitleEn": { "type": "string" },
+        "productTitleBn": { "type": "string" },
+        "unitPriceBdt": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "selectedSize": { "type": "string" },
+        "selectedColor": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "sellerId", "sellerName", "productTitleEn", "productTitleBn", "unitPriceBdt", "quantity", "selectedSize", "selectedColor", "imageKey", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Customer wishlist / saved product.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productTitleEn": { "type": "string" },
+        "productTitleBn": { "type": "string" },
+        "priceBdt": { "type": "number" },
+        "originalPriceBdt": { "type": "number" },
+        "imageKey": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productTitleEn", "productTitleBn", "priceBdt", "originalPriceBdt", "imageKey", "sellerId", "sellerName", "createdAt"]
+    },
+    "RecentlyViewedItem": {
+      "title": "RecentlyViewedItem",
+      "description": "Recently viewed product reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "viewedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Customer order and promotional notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "bodyBn": { "type": "string" },
+        "type": { "type": "string", "enum": ["order", "promo", "system"] },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "titleEn", "titleBn", "bodyEn", "bodyBn", "type", "readFlag", "createdAt"]
+    },
+    "SellerStore": {
+      "title": "SellerStore",
+      "description": "Public seller storefront metadata.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "storeName": { "type": "string" },
+        "storeNameBn": { "type": "string" },
+        "district": { "type": "string" },
+        "description": { "type": "string" },
+        "rating": { "type": "number" },
+        "totalSalesCount": { "type": "integer" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "SUSPENDED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "storeName", "storeNameBn", "district", "description", "rating", "totalSalesCount", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "SellerPrivateKyc": {
+      "title": "SellerPrivateKyc",
+      "description": "Private seller KYC and mobile banking/bank payout details.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "businessAddress": { "type": "string" },
+        "verificationDocRef": { "type": "string" },
+        "payoutMethod": { "type": "string", "enum": ["bKash", "Nagad", "Rocket", "Bank"] },
+        "payoutAccountNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerName", "phone", "email", "businessAddress", "verificationDocRef", "payoutMethod", "payoutAccountNumber", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Marketplace product category.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "displayOrder": { "type": "integer" },
+        "activeFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "nameBn", "iconKey", "displayOrder", "activeFlag", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Marketplace product listing.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "descriptionBn": { "type": "string" },
+        "specsText": { "type": "string" },
+        "originalPriceBdt": { "type": "number" },
+        "priceBdt": { "type": "number" },
+        "discountPercent": { "type": "integer" },
+        "stockCount": { "type": "integer" },
+        "availableSizes": { "type": "array" },
+        "availableColors": { "type": "array" },
+        "imageKeys": { "type": "array" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "soldCount": { "type": "integer" },
+        "flashSaleFlag": { "type": "boolean" },
+        "featuredFlag": { "type": "boolean" },
+        "activeFlag": { "type": "boolean" },
+        "deliveryDaysMin": { "type": "integer" },
+        "deliveryDaysMax": { "type": "integer" },
+        "returnDays": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "categoryId", "categoryName", "titleEn", "titleBn", "descriptionEn", "descriptionBn", "specsText", "originalPriceBdt", "priceBdt", "discountPercent", "stockCount", "availableSizes", "availableColors", "imageKeys", "ratingAvg", "reviewCount", "soldCount", "flashSaleFlag", "featuredFlag", "activeFlag", "deliveryDaysMin", "deliveryDaysMax", "returnDays", "createdAt", "updatedAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Customer rating and review for a product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Seller-wise marketplace order.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "checkoutGroupId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotalBdt": { "type": "number" },
+        "deliveryChargeBdt": { "type": "number" },
+        "discountBdt": { "type": "number" },
+        "totalBdt": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "deliveryDistrict": { "type": "string" },
+        "deliveryArea": { "type": "string" },
+        "deliveryAddressLine": { "type": "string" },
+        "courierPartner": { "type": "string" },
+        "trackingNumber": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "bKash", "Nagad", "Rocket", "SSLCommerz"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING_VERIFICATION", "COD_DUE", "VERIFIED", "REFUNDED"] },
+        "paymentReference": { "type": "string" },
+        "orderStatus": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PROCESSING", "PACKED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED", "RETURNED", "REFUNDED"] },
+        "commissionRatePercent": { "type": "number" },
+        "commissionBdt": { "type": "number" },
+        "sellerNetBdt": { "type": "number" },
+        "statusNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "checkoutGroupId", "customerId", "customerName", "customerPhone", "sellerId", "sellerName", "items", "subtotalBdt", "deliveryChargeBdt", "discountBdt", "totalBdt", "deliveryDistrict", "deliveryArea", "deliveryAddressLine", "courierPartner", "trackingNumber", "paymentMethod", "paymentStatus", "paymentReference", "orderStatus", "commissionRatePercent", "commissionBdt", "sellerNetBdt", "statusNote", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Marketplace discount or free delivery coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "discountType": { "type": "string", "enum": ["PERCENT", "FLAT"] },
+        "discountValue": { "type": "number" },
+        "minOrderBdt": { "type": "number" },
+        "maxDiscountBdt": { "type": "number" },
+        "freeDeliveryFlag": { "type": "boolean" },
+        "activeFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "titleEn", "titleBn", "discountType", "discountValue", "minOrderBdt", "maxDiscountBdt", "freeDeliveryFlag", "activeFlag", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Home promotional hero banner.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "subtitleEn": { "type": "string" },
+        "subtitleBn": { "type": "string" },
+        "badgeText": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "targetCategoryId": { "type": "string" },
+        "displayOrder": { "type": "integer" },
+        "activeFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleBn", "subtitleEn", "subtitleBn", "badgeText", "imageKey", "targetCategoryId", "displayOrder", "activeFlag", "createdAt", "updatedAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Seller earnings withdrawal request.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "amountBdt": { "type": "number" },
+        "payoutMethod": { "type": "string", "enum": ["bKash", "Nagad", "Rocket", "Bank"] },
+        "accountNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "PAID", "REJECTED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "amountBdt", "payoutMethod", "accountNumber", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer complaint and support ticket.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "orderId": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "orderId", "category", "subject", "message", "status", "adminReply", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Marketplace-wide commission, delivery fees, flash sale, and legal policies.",
+      "type": "object",
+      "properties": {
+        "commissionPercent": { "type": "number" },
+        "dhakaDeliveryFeeBdt": { "type": "number" },
+        "outsideDhakaFeeBdt": { "type": "number" },
+        "freeDeliveryThresholdBdt": { "type": "number" },
+        "flashSaleTitleEn": { "type": "string" },
+        "flashSaleTitleBn": { "type": "string" },
+        "flashSaleActiveFlag": { "type": "boolean" },
+        "privacyPolicyText": { "type": "string" },
+        "termsText": { "type": "string" },
+        "returnPolicyText": { "type": "string" },
+        "refundPolicyText": { "type": "string" },
+        "sellerPolicyText": { "type": "string" },
+        "shippingPolicyText": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commissionPercent", "dhakaDeliveryFeeBdt", "outsideDhakaFeeBdt", "freeDeliveryThresholdBdt", "flashSaleTitleEn", "flashSaleTitleBn", "flashSaleActiveFlag", "privacyPolicyText", "termsText", "returnPolicyText", "refundPolicyText", "sellerPolicyText", "shippingPolicyText", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role assignment records."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer user profiles."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/DeliveryAddress" },
+      "description": "Customer saved delivery addresses."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Customer shopping cart items."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer saved wishlist products."
+    },
+    "/users/{userId}/recently_viewed/{productId}": {
+      "schema": { "$ref": "#/entities/RecentlyViewedItem" },
+      "description": "Customer recently viewed products."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Customer notifications."
+    },
+    "/sellers/{sellerId}": {
+      "schema": { "$ref": "#/entities/SellerStore" },
+      "description": "Public seller store documents."
+    },
+    "/sellers/{sellerId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/SellerPrivateKyc" },
+      "description": "Private seller KYC and payout details."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Marketplace categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Marketplace products."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Product customer reviews."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Multi-vendor seller-wise orders."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Promotional banners."
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Seller payout withdrawal requests."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets."
+    },
+    "/platform_settings/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Platform configuration and editable policies."
+    }
+  }
+}

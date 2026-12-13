@@ -1,0 +1,6 @@
+{
+  "name": "QUONO",
+  "description": "Complete multi-vendor e-commerce marketplace for Bangladesh featuring customer shopping, multi-seller cart, order tracking, seller hub, and admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
